@@ -489,7 +489,7 @@ function updateHero() {
 
   const progress = Math.min(window.scrollY / 520, 1);
 
-  const scale = 1 - (progress * 0.28);
+  const scale = 0.92 - (progress * 0.20);
   const lift = progress * 90;
   const blur = progress * 14;
   const opacity = 1 - progress;

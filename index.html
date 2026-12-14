@@ -429,10 +429,14 @@ window.addEventListener('scroll', () => {
     '--parallax-y',
     `-${movement}px`
   );
-  const shrink = Math.max(0.82, 1 - scrollY * 0.00015);
-heroImage.style.scale = shrink;
-heroImage.style.opacity = Math.max(0.45, 1 - scrollY * 0.00035);
-}, { passive: true });
+ const progress = Math.min(window.scrollY / 420, 1);
+
+const shrink = 1 - (progress * 0.32);
+
+heroImage.style.transform = `scale(${shrink})`;
+heroImage.style.opacity = 1 - progress;
+heroImage.style.filter = `blur(${progress * 16}px)`;
+, { passive: true });
 </script>
 </body>
 </html>

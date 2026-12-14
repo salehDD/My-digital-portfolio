@@ -30,7 +30,7 @@ body {
   position: relative;
   display: flex;
   align-items: flex-end;
-  padding: 60px 7%;
+  padding: 60px 7% 100px;
   overflow: hidden;
   background: #171717;
 }
@@ -42,7 +42,30 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+  -webkit-mask-image: linear-gradient(
+  to bottom,
+  #000 0%,
+  #000 38%,
+  rgba(0,0,0,.96) 52%,
+  rgba(0,0,0,.82) 64%,
+  rgba(0,0,0,.48) 76%,
+  rgba(0,0,0,.16) 88%,
+  transparent 100%
+);
+
+mask-image: linear-gradient(
+  to bottom,
+  #000 0%,
+  #000 38%,
+  rgba(0,0,0,.96) 52%,
+  rgba(0,0,0,.82) 64%,
+  rgba(0,0,0,.48) 76%,
+  rgba(0,0,0,.16) 88%,
+  transparent 100%
+);
   animation: zoomIn 1.5s ease both;
+  translate: 0 var(--parallax-y, 0px);
+will-change: translate;
 }
 
 .hero::after {
@@ -196,7 +219,7 @@ footer {
 @media(max-width: 600px) {
   .hero {
     min-height: 90vh;
-    padding: 25px 16px;
+    padding: 25px 16px 65px;
   }
 
   .hero-image {
@@ -379,6 +402,11 @@ footer {
   -webkit-backdrop-filter: blur(2px);
   mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
 }
+  body.dark-mode .tag {
+  background: rgba(155, 110, 255, .18);
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, .22);
+}
 </style>
 
 <script>
@@ -391,6 +419,20 @@ footer {
 
     toggle.textContent = dark ? '☀' : '☾';
   });
+  const heroImage = document.querySelector('.hero-image');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const movement = Math.min(scrollY * 0.25, 180);
+
+  heroImage.style.setProperty(
+    '--parallax-y',
+    `-${movement}px`
+  );
+  const shrink = Math.max(0.82, 1 - scrollY * 0.00015);
+heroImage.style.scale = shrink;
+heroImage.style.opacity = Math.max(0.45, 1 - scrollY * 0.00035);
+}, { passive: true });
 </script>
 </body>
 </html>

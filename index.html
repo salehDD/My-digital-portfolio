@@ -359,6 +359,26 @@ footer {
   body.dark-mode h3 {
     color: #f5f5f5;
   }
+  .hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 65%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+  to bottom,
+  transparent 0%,
+  rgba(155, 110, 255, .08) 25%,
+  rgba(155, 110, 255, .20) 65%,
+  rgba(155, 110, 255, .12) 100%
+);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
+}
 </style>
 
 <script>

@@ -738,6 +738,28 @@ html[dir="rtl"] footer{direction:rtl}
 @media(max-width:600px){.language-switch{top:14px;left:14px}}
 @media(prefers-reduced-motion:reduce){.language-switch button{transition:none!important}}
 </style>
+<style>
+
+/* Keep the contact dock anchored to the viewport while the page scrolls. */
+body > nav.contact-dock {
+  position: fixed !important;
+  top: auto !important;
+  bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  z-index: 10000 !important;
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 600px) {
+  body > nav.contact-dock {
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+}
+
+</style>
 </head>
 
 <body>

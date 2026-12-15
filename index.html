@@ -777,6 +777,23 @@ body.dark-mode{background-color:#100d18;background-image:radial-gradient(ellipse
 @media(prefers-reduced-motion:reduce){#theme-toggle.theme-switch,#theme-toggle .theme-icon,.hero-image,.hero::after{transition:none!important}}
 
 </style>
+
+<style>
+  #work .artwork-card { padding: 18px; }
+  #work .artwork-image {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: rgba(255,255,255,.34);
+    margin-bottom: 16px;
+  }
+  #work .artwork-card h3 { margin-top: 4px; }
+  @media (max-width: 600px) {
+    #work .artwork-image { height: 230px; }
+  }
+</style>
 </head>
 
 <body>
@@ -842,6 +859,18 @@ body.dark-mode{background-color:#100d18;background-image:radial-gradient(ellipse
       <h3 data-i18n="workArt">Art & Painting</h3>
       <p data-i18n="workArtText">My paintings, creative experiments, and artistic projects.</p>
     </div>
+
+    <article class="work-card artwork-card">
+      <img class="artwork-image" src="BA84A03B-7BF3-41C7-855D-6A1B0CFB2AAF.png" alt="Entre deux visages — painting">
+      <h3 data-i18n="artworkOneTitle">Entre deux visages</h3>
+      <p data-i18n="artworkOneMeta">50 × 70 cm · 2025</p>
+    </article>
+
+    <article class="work-card artwork-card">
+      <img class="artwork-image" src="IMG_0328.jpeg" alt="Faces of Silence — painting">
+      <h3 data-i18n="artworkTwoTitle">Faces of Silence</h3>
+      <p data-i18n="artworkTwoMeta">40 × 50 cm · 2026</p>
+    </article>
   </div>
 </section>
 
@@ -1003,8 +1032,8 @@ updateHero();
 </nav>
 <script>
 (()=>{const t={
-en:{pageTitle:"S Atelier",eyebrow:"MY PERSONAL PORTFOLIO",heroTitle:"Hello, I'm Saleh.",heroDescription:"Media Student | Journalism | Photography | Creative Projects",navAbout:"About Me",navInterests:"Interests",navWork:"My Work",aboutTitle:"About Me",aboutText:"I am a media student interested in journalism, writing, photography and digital creativity.",interestsTitle:"My Interests",tagJournalism:"Journalism",tagWriting:"Writing",tagPhotography:"Photography",tagArt:"Art",workTitle:"My Work",workJournalism:"Journalism",workJournalismText:"News reports, journalistic articles, and media projects.",workPhotography:"Photography",workPhotographyText:"Visual stories and photographs capturing moments and places.",workArt:"Art & Painting",workArtText:"My paintings, creative experiments, and artistic projects.",goalsTitle:"My Goals",goalsText:"Learning new technologies, building digital projects, and developing my creative and professional skills.",footer:"© 2026 Saleh — Personal Portfolio"},
-ar:{pageTitle:"S Atelier",eyebrow:"ملفي الشخصي",heroTitle:"مرحباً، أنا صالح.",heroDescription:"طالب إعلام | صحافة | تصوير فوتوغرافي | مشاريع إبداعية",navAbout:"من أنا",navInterests:"اهتماماتي",navWork:"أعمالي",aboutTitle:"من أنا",aboutText:"أنا طالب إعلام، أهتم بالصحافة والكتابة والتصوير الفوتوغرافي والإبداع الرقمي.",interestsTitle:"اهتماماتي",tagJournalism:"الصحافة",tagWriting:"الكتابة",tagPhotography:"التصوير",tagArt:"الفن",workTitle:"أعمالي",workJournalism:"الصحافة",workJournalismText:"تقارير إخبارية ومقالات صحفية ومشاريع إعلامية.",workPhotography:"التصوير الفوتوغرافي",workPhotographyText:"قصص بصرية وصور توثّق اللحظات والأماكن.",workArt:"الفن والرسم",workArtText:"لوحاتي وتجارب إبداعية ومشاريع فنية.",goalsTitle:"أهدافي",goalsText:"تعلّم تقنيات جديدة، وإنشاء مشاريع رقمية، وتطوير مهاراتي الإبداعية والمهنية.",footer:"© 2026 صالح — الملف الشخصي"}};
+en:{pageTitle:"S Atelier",eyebrow:"MY PERSONAL PORTFOLIO",heroTitle:"Hello, I'm Saleh.",heroDescription:"Media Student | Journalism | Photography | Creative Projects",navAbout:"About Me",navInterests:"Interests",navWork:"My Work",aboutTitle:"About Me",aboutText:"I am a media student interested in journalism, writing, photography and digital creativity.",interestsTitle:"My Interests",tagJournalism:"Journalism",tagWriting:"Writing",tagPhotography:"Photography",tagArt:"Art",workTitle:"My Work",workJournalism:"Journalism",workJournalismText:"News reports, journalistic articles, and media projects.",workPhotography:"Photography",workPhotographyText:"Visual stories and photographs capturing moments and places.",workArt:"Art & Painting",workArtText:"My paintings, creative experiments, and artistic projects.",artworkOneTitle:"Entre deux visages",artworkOneMeta:"50 × 70 cm · 2025",artworkTwoTitle:"Faces of Silence",artworkTwoMeta:"40 × 50 cm · 2026",goalsTitle:"My Goals",goalsText:"Learning new technologies, building digital projects, and developing my creative and professional skills.",footer:"© 2026 Saleh — Personal Portfolio"},
+ar:{pageTitle:"S Atelier",eyebrow:"ملفي الشخصي",heroTitle:"مرحباً، أنا صالح.",heroDescription:"طالب إعلام | صحافة | تصوير فوتوغرافي | مشاريع إبداعية",navAbout:"من أنا",navInterests:"اهتماماتي",navWork:"أعمالي",aboutTitle:"من أنا",aboutText:"أنا طالب إعلام، أهتم بالصحافة والكتابة والتصوير الفوتوغرافي والإبداع الرقمي.",interestsTitle:"اهتماماتي",tagJournalism:"الصحافة",tagWriting:"الكتابة",tagPhotography:"التصوير",tagArt:"الفن",workTitle:"أعمالي",workJournalism:"الصحافة",workJournalismText:"تقارير إخبارية ومقالات صحفية ومشاريع إعلامية.",workPhotography:"التصوير الفوتوغرافي",workPhotographyText:"قصص بصرية وصور توثّق اللحظات والأماكن.",workArt:"الفن والرسم",workArtText:"لوحاتي وتجارب إبداعية ومشاريع فنية.",artworkOneTitle:"بين وجهين",artworkOneMeta:"50 × 70 سم · 2025",artworkTwoTitle:"وجوه الصمت",artworkTwoMeta:"40 × 50 سم · 2026",goalsTitle:"أهدافي",goalsText:"تعلّم تقنيات جديدة، وإنشاء مشاريع رقمية، وتطوير مهاراتي الإبداعية والمهنية.",footer:"© 2026 صالح — الملف الشخصي"}};
 const buttons=document.querySelectorAll("[data-language]");
 function setLanguage(lang){const d=t[lang]||t.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k]});buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===lang)));document.title=d.pageTitle;try{localStorage.setItem("portfolio-language",lang)}catch(e){}}
 buttons.forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.language)));let saved="en";try{saved=localStorage.getItem("portfolio-language")||"en"}catch(e){}setLanguage(saved==="ar"?"ar":"en");})();

@@ -654,6 +654,71 @@ body.dark-mode nav.contact-dock {
   .tag, .work-card, .contact-dock a { transition: none !important; }
 }
 
+
+/* --- Fine-tuning: lighter contact icons and natural portrait parallax --- */
+nav.contact-dock {
+  background: rgba(250,247,255,.40);
+  border-color: rgba(255,255,255,.30);
+  box-shadow:
+    0 9px 30px rgba(48,32,74,.12),
+    inset 0 1px 0 rgba(255,255,255,.58),
+    0 0 20px rgba(165,128,230,.09);
+  backdrop-filter: blur(30px) saturate(170%);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+}
+
+nav.contact-dock a {
+  background: rgba(255,255,255,.035);
+  border-color: rgba(255,255,255,.075);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+nav.contact-dock a:hover {
+  background: rgba(190,165,235,.10);
+}
+
+nav.contact-dock svg {
+  opacity: .58;
+  filter: drop-shadow(0 1px 2px rgba(88,60,130,.08));
+  transition: opacity .25s ease, filter .25s ease;
+}
+
+nav.contact-dock a:hover svg {
+  opacity: .82;
+}
+
+body.dark-mode nav.contact-dock {
+  background: rgba(35,28,47,.48);
+  border-color: rgba(225,210,255,.14);
+}
+
+body.dark-mode nav.contact-dock svg {
+  opacity: .68;
+}
+
+.hero-image {
+  will-change: transform;
+  transform-origin: center 38%;
+}
+
+.hero-content {
+  z-index: 3;
+}
+
+.hero::after {
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero::before {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image { transform: none !important; }
+  nav.contact-dock svg { transition: none !important; }
+}
+
 </style>
 </head>
 
@@ -811,14 +876,16 @@ function updateHero() {
     return;
   }
 
-  const progress = Math.min(window.scrollY / 680, 1);
-  const scale = 1 - (progress * 0.035);
-  const lift = progress * 18;
-  const opacity = 1 - (progress * 0.08);
+  const hero = heroImage.closest('.hero');
+  const travel = hero ? Math.max(hero.offsetHeight * 0.82, 1) : 620;
+  const progress = Math.min(Math.max(window.scrollY / travel, 0), 1);
+
+  // Gentle parallax: the portrait glides upward behind the glass content panel.
+  const lift = progress * 76;
+  const scale = 1 + (progress * 0.018);
 
   heroImage.style.transform =
     `translate3d(0, ${-lift}px, 0) scale(${scale})`;
-  heroImage.style.opacity = opacity;
 
   ticking = false;
 }

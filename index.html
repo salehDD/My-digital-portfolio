@@ -911,18 +911,27 @@ body.dark-mode{background-color:#100d18;background-image:radial-gradient(ellipse
 <script>
   const toggle = document.getElementById('theme-toggle');
 if (toggle) {
-  // Automatic theme follows the device's local clock: dark from 18:00 to 05:59.
-  const syncThemeWithTime = () => {
-    const now = new Date();
-    const hour = now.getHours();
-    const dark = hour >= 18 || hour < 6;
+  // Manual theme selection: remember the user's choice on this device.
+  const applyTheme = (dark) => {
     document.body.classList.toggle('dark-mode', dark);
     toggle.setAttribute('aria-pressed', String(dark));
-    toggle.setAttribute('aria-label', dark ? 'Automatic dark mode (18:00–06:00)' : 'Automatic light mode (06:00–18:00)');
+    toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    toggle.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
   };
-  syncThemeWithTime();
-  toggle.addEventListener('click', syncThemeWithTime);
-  window.setInterval(syncThemeWithTime, 60000);
+
+  let savedTheme = 'light';
+  try {
+    savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+  } catch (e) {}
+
+  applyTheme(savedTheme === 'dark');
+  toggle.addEventListener('click', () => {
+    const dark = !document.body.classList.contains('dark-mode');
+    applyTheme(dark);
+    try {
+      localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  });
 }
   const heroImage = document.querySelector('.hero-image');
 

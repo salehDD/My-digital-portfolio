@@ -911,19 +911,18 @@ body.dark-mode{background-color:#100d18;background-image:radial-gradient(ellipse
 <script>
   const toggle = document.getElementById('theme-toggle');
 if (toggle) {
-  const applyTheme = (dark) => {
+  // Automatic theme follows the device's local clock: dark from 18:00 to 05:59.
+  const syncThemeWithTime = () => {
+    const now = new Date();
+    const hour = now.getHours();
+    const dark = hour >= 18 || hour < 6;
     document.body.classList.toggle('dark-mode', dark);
     toggle.setAttribute('aria-pressed', String(dark));
-    toggle.setAttribute('aria-label', dark ? 'Enable light mode' : 'Enable dark mode');
+    toggle.setAttribute('aria-label', dark ? 'Automatic dark mode (18:00–06:00)' : 'Automatic light mode (06:00–18:00)');
   };
-  let savedTheme = 'light';
-  try { savedTheme = localStorage.getItem('portfolio-theme') || 'light'; } catch (error) {}
-  applyTheme(savedTheme === 'dark');
-  toggle.addEventListener('click', () => {
-    const dark = !document.body.classList.contains('dark-mode');
-    applyTheme(dark);
-    try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (error) {}
-  });
+  syncThemeWithTime();
+  toggle.addEventListener('click', syncThemeWithTime);
+  window.setInterval(syncThemeWithTime, 60000);
 }
   const heroImage = document.querySelector('.hero-image');
 

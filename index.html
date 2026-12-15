@@ -760,11 +760,32 @@ body > nav.contact-dock {
 }
 
 </style>
+<style>
+
+#theme-toggle.theme-switch{position:fixed!important;top:68px!important;left:20px!important;right:auto!important;z-index:10002!important;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.42);border-radius:16px;color:#46365f;background:rgba(250,247,255,.42);box-shadow:0 7px 22px rgba(48,32,74,.12),inset 0 1px 0 rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);cursor:pointer;transition:background .35s ease,border-color .35s ease,color .35s ease,transform .35s ease,box-shadow .35s ease}
+#theme-toggle.theme-switch:hover{transform:translateY(-2px) scale(1.04)}
+#theme-toggle .theme-icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s ease,transform .4s ease}
+#theme-toggle .theme-icon-sun{display:none}
+body.dark-mode #theme-toggle.theme-switch{color:#f1eaff;background:rgba(45,34,62,.62);border-color:rgba(225,210,255,.24);box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.13),0 0 18px rgba(165,125,230,.12)}
+body.dark-mode #theme-toggle .theme-icon-moon{display:none}
+body.dark-mode #theme-toggle .theme-icon-sun{display:block}
+body.dark-mode .hero-image{filter:brightness(.82) saturate(.88) contrast(1.04);transition:filter .65s ease}
+body:not(.dark-mode) .hero-image{filter:brightness(1) saturate(1);transition:filter .65s ease}
+body.dark-mode .hero::after{background:linear-gradient(90deg,rgba(7,4,15,.62) 0%,rgba(12,7,22,.32) 54%,rgba(8,4,16,.18) 100%),linear-gradient(0deg,rgba(12,7,22,.24),transparent 62%);transition:background .65s ease}
+body.dark-mode{background-color:#100d18;background-image:radial-gradient(ellipse at 5% 8%,rgba(104,67,158,.13),transparent 38%),radial-gradient(ellipse at 95% 72%,rgba(72,49,112,.10),transparent 36%)}
+@media(max-width:600px){#theme-toggle.theme-switch{top:62px!important;left:14px!important}}
+@media(prefers-reduced-motion:reduce){#theme-toggle.theme-switch,#theme-toggle .theme-icon,.hero-image,.hero::after{transition:none!important}}
+
+</style>
 </head>
 
 <body>
 
 <div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="ar" aria-pressed="false">عربي</button></div>
+<button id="theme-toggle" class="theme-switch" type="button" aria-label="Enable dark mode" aria-pressed="false">
+<svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.6 8.6 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/><path d="M16.5 3.5v4M14.5 5.5h4"/></svg>
+<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+</button>
 <header class="hero">
   <img
     class="hero-image"
@@ -773,9 +794,7 @@ body > nav.contact-dock {
   >
 
   <div class="hero-content">
-    <button id="theme-toggle" type="button">
-  ☾
-</button>
+    
     <div class="eyebrow" data-i18n="eyebrow">MY PERSONAL PORTFOLIO</div>
 
     <h1 data-i18n="heroTitle">Hello, I'm Saleh.</h1>
@@ -891,11 +910,19 @@ body > nav.contact-dock {
 
 <script>
   const toggle = document.getElementById('theme-toggle');
-
 if (toggle) {
+  const applyTheme = (dark) => {
+    document.body.classList.toggle('dark-mode', dark);
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.setAttribute('aria-label', dark ? 'Enable light mode' : 'Enable dark mode');
+  };
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('portfolio-theme') || 'light'; } catch (error) {}
+  applyTheme(savedTheme === 'dark');
   toggle.addEventListener('click', () => {
-    const dark = document.body.classList.toggle('dark-mode');
-    toggle.textContent = dark ? '☀' : '☾';
+    const dark = !document.body.classList.contains('dark-mode');
+    applyTheme(dark);
+    try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (error) {}
   });
 }
   const heroImage = document.querySelector('.hero-image');

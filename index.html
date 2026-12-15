@@ -1,11 +1,11 @@
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saleh | Personal Portfolio</title>
+<title data-i18n="pageTitle">Saleh | Personal Portfolio</title>
   <link rel="icon" type="image/png" href="./favicon.png.PNG?v=2">
 
 <style>
@@ -720,10 +720,28 @@ body.dark-mode nav.contact-dock svg {
 }
 
 </style>
+<style>
+html,body,button,a{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Tahoma,sans-serif}
+.language-switch{position:fixed;top:20px;left:20px;z-index:10001;display:inline-flex;align-items:center;gap:3px;padding:5px;border:1px solid rgba(255,255,255,.34);border-radius:18px;background:rgba(250,247,255,.38);color:#342b43;box-shadow:0 8px 26px rgba(48,32,74,.12),inset 0 1px 0 rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%)}
+.language-switch button{min-width:42px;min-height:34px;padding:0 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:600 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;cursor:pointer;opacity:.68;transition:background .2s ease,opacity .2s ease,box-shadow .2s ease}
+.language-switch button[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.60);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px rgba(50,35,75,.08)}
+.language-switch button:focus-visible{outline:2px solid rgba(142,105,205,.75);outline-offset:2px}
+body.dark-mode .language-switch{background:rgba(35,28,47,.58);border-color:rgba(225,210,255,.18);color:#fff}
+body.dark-mode .language-switch button[aria-pressed="true"]{background:rgba(255,255,255,.15)}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .hero-content{direction:rtl;text-align:right}
+html[dir="rtl"] .hero-content nav{justify-content:flex-start}
+html[dir="rtl"] .eyebrow{letter-spacing:1px}
+html[dir="rtl"] .work-card,html[dir="rtl"] .goals{text-align:right}
+html[dir="rtl"] footer{direction:rtl}
+@media(max-width:600px){.language-switch{top:14px;left:14px}}
+@media(prefers-reduced-motion:reduce){.language-switch button{transition:none!important}}
+</style>
 </head>
 
 <body>
 
+<div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="ar" aria-pressed="false">عربي</button></div>
 <header class="hero">
   <img
     class="hero-image"
@@ -735,74 +753,65 @@ body.dark-mode nav.contact-dock svg {
     <button id="theme-toggle" type="button">
   ☾
 </button>
-    <div class="eyebrow">MY PERSONAL PORTFOLIO</div>
+    <div class="eyebrow" data-i18n="eyebrow">MY PERSONAL PORTFOLIO</div>
 
-    <h1>Hello, I'm Saleh.</h1>
+    <h1 data-i18n="heroTitle">Hello, I'm Saleh.</h1>
 
-    <p>
-      Media Student | Journalism | Photography
-      | Creative Projects
-    </p>
+    <p data-i18n="heroDescription">Media Student | Journalism | Photography | Creative Projects</p>
 
     <nav>
-      <a href="#about">About Me</a>
-      <a href="#interests">Interests</a>
-      <a href="#work">My Work</a>
+      <a href="#about" data-i18n="navAbout">About Me</a>
+      <a href="#interests" data-i18n="navInterests">Interests</a>
+      <a href="#work" data-i18n="navWork">My Work</a>
     </nav>
   </div>
 </header>
 
 <section class="about" id="about">
-  <h2>About Me</h2>
-  <p>
-    I am a media student interested in journalism,
-    writing, photography and digital creativity.
-  </p>
+  <h2 data-i18n="aboutTitle">About Me</h2>
+  <p data-i18n="aboutText">I am a media student interested in journalism, writing, photography and digital creativity.</p>
 </section>
 
 <section id="interests">
-  <h2>My Interests</h2>
+  <h2 data-i18n="interestsTitle">My Interests</h2>
   <div class="tags">
-    <span class="tag">Journalism</span>
-    <span class="tag">Writing</span>
-    <span class="tag">Photography</span>
-    <span class="tag">Art</span>
+    <span class="tag" data-i18n="tagJournalism">Journalism</span>
+    <span class="tag" data-i18n="tagWriting">Writing</span>
+    <span class="tag" data-i18n="tagPhotography">Photography</span>
+    <span class="tag" data-i18n="tagArt">Art</span>
   </div>
 </section>
 
 <section id="work">
-  <h2>My Work</h2>
+  <h2 data-i18n="workTitle">My Work</h2>
 
   <div class="work-grid">
     <div class="work-card">
-      <h3>Journalism</h3>
-      <p>News reports, journalistic articles, and media projects.</p>
+      <h3 data-i18n="workJournalism">Journalism</h3>
+      <p data-i18n="workJournalismText">News reports, journalistic articles, and media projects.</p>
     </div>
 
     <div class="work-card">
-      <h3>Photography</h3>
-      <p>Visual stories and photographs capturing moments and places.</p>
+      <h3 data-i18n="workPhotography">Photography</h3>
+      <p data-i18n="workPhotographyText">Visual stories and photographs capturing moments and places.</p>
     </div>
 
     <div class="work-card">
-      <h3>Art & Painting</h3>
-      <p>My paintings, creative experiments, and artistic projects.</p>
+      <h3 data-i18n="workArt">Art & Painting</h3>
+      <p data-i18n="workArtText">My paintings, creative experiments, and artistic projects.</p>
     </div>
   </div>
 </section>
 
 <section>
   <div class="goals">
-    <h2>My Goals</h2>
-    <p>
-      Learning new technologies, building digital projects,
-      and developing my creative and professional skills.
-    </p>
+    <h2 data-i18n="goalsTitle">My Goals</h2>
+    <p data-i18n="goalsText">Learning new technologies, building digital projects, and developing my creative and professional skills.</p>
   </div>
 </section>
 
 <footer>
-  © 2026 Saleh — Personal Portfolio
+  <span data-i18n="footer">© 2026 Saleh — Personal Portfolio</span>
 </footer>
 <style>
   body {
@@ -934,5 +943,13 @@ updateHero();
   </a>
 
 </nav>
+<script>
+(()=>{const t={
+en:{pageTitle:"Saleh | Personal Portfolio",eyebrow:"MY PERSONAL PORTFOLIO",heroTitle:"Hello, I'm Saleh.",heroDescription:"Media Student | Journalism | Photography | Creative Projects",navAbout:"About Me",navInterests:"Interests",navWork:"My Work",aboutTitle:"About Me",aboutText:"I am a media student interested in journalism, writing, photography and digital creativity.",interestsTitle:"My Interests",tagJournalism:"Journalism",tagWriting:"Writing",tagPhotography:"Photography",tagArt:"Art",workTitle:"My Work",workJournalism:"Journalism",workJournalismText:"News reports, journalistic articles, and media projects.",workPhotography:"Photography",workPhotographyText:"Visual stories and photographs capturing moments and places.",workArt:"Art & Painting",workArtText:"My paintings, creative experiments, and artistic projects.",goalsTitle:"My Goals",goalsText:"Learning new technologies, building digital projects, and developing my creative and professional skills.",footer:"© 2026 Saleh — Personal Portfolio"},
+ar:{pageTitle:"صالح | الملف الشخصي",eyebrow:"ملفي الشخصي",heroTitle:"مرحباً، أنا صالح.",heroDescription:"طالب إعلام | صحافة | تصوير فوتوغرافي | مشاريع إبداعية",navAbout:"من أنا",navInterests:"اهتماماتي",navWork:"أعمالي",aboutTitle:"من أنا",aboutText:"أنا طالب إعلام، أهتم بالصحافة والكتابة والتصوير الفوتوغرافي والإبداع الرقمي.",interestsTitle:"اهتماماتي",tagJournalism:"الصحافة",tagWriting:"الكتابة",tagPhotography:"التصوير",tagArt:"الفن",workTitle:"أعمالي",workJournalism:"الصحافة",workJournalismText:"تقارير إخبارية ومقالات صحفية ومشاريع إعلامية.",workPhotography:"التصوير الفوتوغرافي",workPhotographyText:"قصص بصرية وصور توثّق اللحظات والأماكن.",workArt:"الفن والرسم",workArtText:"لوحاتي وتجارب إبداعية ومشاريع فنية.",goalsTitle:"أهدافي",goalsText:"تعلّم تقنيات جديدة، وإنشاء مشاريع رقمية، وتطوير مهاراتي الإبداعية والمهنية.",footer:"© 2026 صالح — الملف الشخصي"}};
+const buttons=document.querySelectorAll("[data-language]");
+function setLanguage(lang){const d=t[lang]||t.en;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k]});buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.language===lang)));document.title=d.pageTitle;try{localStorage.setItem("portfolio-language",lang)}catch(e){}}
+buttons.forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.language)));let saved="en";try{saved=localStorage.getItem("portfolio-language")||"en"}catch(e){}setLanguage(saved==="ar"?"ar":"en");})();
+</script>
 </body>
 </html>

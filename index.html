@@ -794,6 +794,97 @@ body.dark-mode{background-color:#100d18;background-image:radial-gradient(ellipse
     #work .artwork-image { height: 230px; }
   }
 </style>
+
+<style id="liquid-glass-high-transparency">
+/* High-transparency Liquid Glass pass */
+:root {
+  --glass-fill: rgba(255,255,255,.035);
+  --glass-edge: rgba(255,255,255,.24);
+  --glass-highlight: rgba(255,255,255,.22);
+  --glass-shadow: 0 12px 34px rgba(34,24,48,.075), inset 0 1px 0 rgba(255,255,255,.24);
+  --glass-blur: blur(34px) saturate(205%);
+}
+.tag,
+.work-card,
+#work .artwork-card,
+.goals,
+.language-switch,
+#theme-toggle.theme-switch,
+body > nav.contact-dock {
+  background: var(--glass-fill) !important;
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important;
+  backdrop-filter: var(--glass-blur) !important;
+}
+.tag { color: inherit; }
+.work-card, #work .artwork-card, .goals {
+  border-radius: 22px;
+}
+.work-card::before,
+#work .artwork-card::before,
+.goals::before {
+  background: linear-gradient(135deg, rgba(255,255,255,.11), transparent 48%) !important;
+  opacity: .34 !important;
+}
+.work-card p { color: inherit; opacity: .76; }
+#work .artwork-image {
+  background: rgba(255,255,255,.025) !important;
+  border: 1px solid rgba(255,255,255,.13);
+}
+body > nav.contact-dock {
+  background: rgba(255,255,255,.025) !important;
+  border-color: rgba(255,255,255,.30) !important;
+  box-shadow: 0 14px 42px rgba(25,18,38,.12), inset 0 1px 0 rgba(255,255,255,.30) !important;
+}
+body > nav.contact-dock a:hover {
+  background: rgba(255,255,255,.10) !important;
+}
+.language-switch {
+  background: rgba(255,255,255,.035) !important;
+}
+.language-switch button[aria-pressed="true"] {
+  background: rgba(255,255,255,.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+#theme-toggle.theme-switch {
+  background: rgba(255,255,255,.035) !important;
+}
+body.dark-mode {
+  --glass-fill: rgba(22,16,32,.075);
+  --glass-edge: rgba(230,215,255,.19);
+  --glass-highlight: rgba(255,255,255,.12);
+  --glass-shadow: 0 14px 38px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.13);
+}
+body.dark-mode .work-card p { color: rgba(255,255,255,.76); }
+body.dark-mode .goals { color: rgba(255,255,255,.92); }
+body.dark-mode .language-switch,
+body.dark-mode #theme-toggle.theme-switch,
+body.dark-mode body > nav.contact-dock {
+  color: #f5efff;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tag, .work-card, #work .artwork-card, .goals,
+  .language-switch, #theme-toggle.theme-switch, body > nav.contact-dock {
+    background: rgba(255,255,255,.72) !important;
+  }
+  body.dark-mode .tag, body.dark-mode .work-card,
+  body.dark-mode #work .artwork-card, body.dark-mode .goals,
+  body.dark-mode .language-switch, body.dark-mode #theme-toggle.theme-switch,
+  body.dark-mode body > nav.contact-dock {
+    background: rgba(28,22,39,.88) !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tag, .work-card, #work .artwork-card, .goals,
+  .language-switch, #theme-toggle.theme-switch, body > nav.contact-dock {
+    background: rgba(255,255,255,.78) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+</style>
+
 </head>
 
 <body>

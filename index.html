@@ -903,8 +903,9 @@ body.dark-mode body > nav.contact-dock {
     backdrop-filter .45s ease !important;
 }
 @keyframes portraitReveal {
-  from { opacity: .72; transform: scale(1.105) translate3d(0, 10px, 0); filter: blur(2px); }
-  to   { opacity: 1; transform: scale(1) translate3d(0, 0, 0); filter: blur(0); }
+  /* Reveal only: leave transform exclusively to the scroll-driven parallax. */
+  from { opacity: .72; filter: blur(2px); }
+  to   { opacity: 1; filter: blur(0); }
 }
 @keyframes panelReveal {
   from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.985); filter: blur(8px); }
